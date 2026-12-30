@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+/* 緑=店の色、赤=アレルギー・制限の警告だけ、黄=注意・看板。赤と緑を同じ意味の対比に使わない */
+@theme {
+  --color-ink: #17231f;
+  --color-sub: #52635c;
+  --color-line: #cddad3;
+  --color-page: #f2f6f4;
+  --color-brand: #115443;
+  --color-brand-soft: #dcebe3;
+  --color-alert: #b3141d;
+  --color-alert-soft: #fdeceb;
+  --color-warn: #7a4a00;
+  --color-warn-soft: #fff1cc;
+  --color-star: #ffc93d;
+  --font-sans: var(--font-tc), var(--font-jp), "PingFang TC", "Hiragino Sans", sans-serif;
+}
+html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+html:lang(ja) body { font-family: var(--font-jp), var(--font-tc), "Hiragino Sans", sans-serif; }
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); line-height: 1.6; }
+h1, h2, h3 { line-height: 1.35; text-wrap: balance; }
+button, select, input, textarea { font: inherit; }
+button { touch-action: manipulation; }
+:focus-visible { outline: 3px solid #1c6fd1; outline-offset: 2px; }
+dialog { color: inherit; }
+dialog::backdrop { background: rgb(10 25 20 / .55); }
+
+@utility btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-2 text-center font-medium leading-snug disabled:opacity-50; }
+@utility btn-main { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2 text-center font-bold leading-snug text-white disabled:opacity-50; }
+@utility field { @apply min-h-11 w-full rounded-lg border border-[#8fa39a] bg-white px-3 py-2 text-base; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
