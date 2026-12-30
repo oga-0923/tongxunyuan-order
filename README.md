@@ -1,5 +1,9 @@
 # 瞳薰緣美食坊 QRオーダーシステム
 
+## ▶ [開発者画面を開く](https://oga-0923.github.io/tongxunyuan-order/)
+
+お客様と店員の画面を並べて試せる**練習用**です。注文や変更は、お店のデータには届きません。価格と材料は店主の確認前で、経営タブの過去の売上は見本の数字です。
+
 内用(卓上QR)・持ち帰り(スマホ/キオスク)・店側画面を1つにまとめた注文システムです。
 Next.js + TypeScript + Tailwind CSS + Supabase。繁體中文・English・日本語。支払いはレジでの現金のみです。
 
@@ -51,7 +55,7 @@ npm run demo
 npm run dev-screen
 ```
 
-http://localhost:3212 を開きます。
+http://localhost:3212 を開きます。main に push すると、テストに通ったものが上のリンクに数分で反映されます。
 
 | タブ | できること |
 |---|---|
