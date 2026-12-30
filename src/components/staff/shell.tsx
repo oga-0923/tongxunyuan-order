@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { createBrowserClient } from "@supabase/ssr";
 import { api, errorCode, staffCall, usePoll } from "@/lib/client";
+import { go } from "@/lib/nav";
 import type { OrderLine, OrderStatus, Restriction } from "@/lib/domain/types";
 import { LangSwitch, useErrorText, useI18n } from "../i18n";
 import { KitchenNotice } from "../ui";
@@ -85,7 +86,7 @@ export function StaffShell({ children, demo }: { children: React.ReactNode; demo
             : <button className="btn-main" onClick={() => { audio.current ??= new AudioContext(); void audio.current.resume(); chime(audio.current); setSound(true); }}>{t("s.sound_on")}</button>}
           {!demo && <span className={`rounded-lg px-3 py-2 text-sm ${live ? "bg-brand-soft" : "bg-warn-soft font-bold text-warn"}`}>{t(live ? "s.live" : "s.offline")}</span>}
           <span className="ml-auto" /><LangSwitch />
-          <button className="btn" onClick={async () => { await api("/api/staff/session", { action: "logout" }).catch(() => {}); location.assign("/staff/login"); }}>{t("s.logout")}</button>
+          <button className="btn" onClick={async () => { await api("/api/staff/session", { action: "logout" }).catch(() => {}); go("/staff/login"); }}>{t("s.logout")}</button>
         </header>
         <nav aria-label={t("s.nav")} className="overflow-x-auto border-b border-line"><ul className="flex">{nav.map((n) => { const on = path === `/staff/${n}`; return <li key={n}><Link href={`/staff/${n}`} aria-current={on ? "page" : undefined} className={`flex min-h-12 items-center gap-2 px-4 whitespace-nowrap ${on ? "border-b-4 border-brand font-bold" : ""}`}>{t(`s.${n}`)}{n === "orders" && news > 0 && <span className="rounded-full bg-ink px-2 text-sm text-white">{news}</span>}</Link></li>; })}</ul></nav>
         {demo && <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn">{t("s.demo")}</p>}

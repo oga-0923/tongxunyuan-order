@@ -42,3 +42,5 @@ next-env.d.ts
 
 .demo-uploads/
 !.env.example
+
+/dist-dev-screen/

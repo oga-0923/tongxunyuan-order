@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { Key } from "@/i18n";
 import { api, usePoll } from "@/lib/client";
+import { go } from "@/lib/nav";
 import type { Menu, Settings } from "@/lib/domain/types";
 import { useI18n } from "../i18n";
 import { useBoard } from "./shell";
@@ -30,7 +31,7 @@ function Form({ s, closures, refresh }: { s: Settings; closures: string[]; refre
       </form>
       <section><h2 className="mb-2 text-lg font-bold">{t("s.closures")}</h2><ul className="space-y-2">{closures.map((d) => <li key={d} className="flex items-center gap-3"><span className="tabular-nums">{d}</span><button className="btn" onClick={() => closure(d, false)}>{t("cart.remove")}</button></li>)}</ul>
         <form className="mt-2 flex gap-2" onSubmit={async (e) => { e.preventDefault(); if (date) { await closure(date, true); setDate(""); } }}><input aria-label={t("s.closures")} type="date" className="field" value={date} onChange={(e) => setDate(e.target.value)} /><button className="btn">{t("s.add")}</button></form></section>
-      <section className="space-y-2"><a className="btn" href="/display" target="_blank" rel="noreferrer">{t("s.display")}</a><br /><button className="btn" onClick={async () => { await api("/api/staff/kiosk", {}); location.assign("/kiosk"); }}>{t("s.kiosk")}</button><p className="text-sm text-sub">{t("s.kiosk_note")}</p></section>
+      <section className="space-y-2"><a className="btn" href="/display" target="_blank" rel="noreferrer">{t("s.display")}</a><br /><button className="btn" onClick={async () => { await api("/api/staff/kiosk", {}); go("/kiosk"); }}>{t("s.kiosk")}</button><p className="text-sm text-sub">{t("s.kiosk_note")}</p></section>
     </div>
   );
 }
